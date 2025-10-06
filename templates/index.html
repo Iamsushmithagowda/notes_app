@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Notes App</title>
+</head>
+<body>
+    <h1>My Notes</h1>
+    <form action="/add" method="post">
+        <input type="text" name="note" placeholder="Write a note..." required>
+        <button type="submit">Add Note</button>
+    </form>
+    <ul>
+        {% for note in notes %}
+        <li>{{ note }} <a href="/delete/{{ loop.index0 }}">Delete</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+<h1>Hello, Flask is working!</h1>
